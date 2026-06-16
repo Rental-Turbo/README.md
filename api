@@ -1,0 +1,61 @@
+import { z } from 'zod';
+import { createEndpoint, Submissions, ZiteError } from 'zite-integrations-backend-sdk';
+
+export default createEndpoint({
+  description: 'Get property details for renter application',
+  inputSchema: z.object({
+    propertyId: z.string(),
+  }),
+  outputSchema: z.object({
+    id: z.string(),
+    propertyTitle: z.string().optional(),
+    propertyDescription: z.string().optional(),
+    propertyType: z.string().optional(),
+    streetAddress: z.string().optional(),
+    unitApt: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zipCode: z.string().optional(),
+    bedrooms: z.number().optional(),
+    bathrooms: z.number().optional(),
+    squareFeet: z.number().optional(),
+    monthlyRent: z.number().optional(),
+    securityDeposit: z.number().optional(),
+    petPolicy: z.string().optional(),
+    petDeposit: z.number().optional(),
+    smokingPolicy: z.string().optional(),
+    moveInDate: z.string().optional(),
+    amenities: z.string().optional(),
+    parkingType: z.string().optional(),
+    leaseTerm: z.string().optional(),
+  }),
+  execute: async ({ input }) => {
+    const property = await Submissions.findOne({ id: input.propertyId });
+    if (!property) {
+      throw new ZiteError({ code: 'NOT_FOUND', message: 'Property not found' });
+    }
+    return {
+      id: property.id,
+      propertyTitle: property.propertyTitle,
+      propertyDescription: property.propertyDescription,
+      propertyType: property.propertyType,
+      streetAddress: property.streetAddress,
+      unitApt: property.unitApt,
+      city: property.city,
+      state: property.state,
+      zipCode: property.zipCode,
+      bedrooms: property.bedrooms,
+      bathrooms: property.bathrooms,
+      squareFeet: property.squareFeet,
+      monthlyRent: property.monthlyRent,
+      securityDeposit: property.securityDeposit,
+      petPolicy: property.petPolicy,
+      petDeposit: property.petDeposit,
+      smokingPolicy: property.smokingPolicy,
+      moveInDate: property.moveInDate,
+      amenities: property.amenities,
+      parkingType: property.parkingType,
+      leaseTerm: property.leaseTerm,
+    };
+  },
+});
